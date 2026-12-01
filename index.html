@@ -164,6 +164,19 @@
     return `work_report_${y}_${m}`;
   }
 
+  function getCurrentContext() {
+    const monthNum = parseInt(document.getElementById('selMonth').value);
+    const monthStr = thaiMonths[monthNum - 1];
+    const year = document.getElementById('selYear').value;
+    return {
+      storageKey: getStorageKey(),
+      monthYear: `${monthStr} ${year}`,
+      fullName: document.getElementById('empName').value.replace(/\s+/g, ' ').trim(),
+      position: document.getElementById('empPosition').value.trim(),
+      empType: document.getElementById('empType').value
+    };
+  }
+
   function saveProfile() {
     localStorage.setItem('empName', document.getElementById('empName').value);
     localStorage.setItem('empPosition', document.getElementById('empPosition').value);
@@ -217,74 +230,88 @@
     });
   }
 
-  // โหลดข้อมูลโดยยึด Google Sheet เป็นหลักทั้ง 2 แพลตฟอร์ม
+  // โหลดข้อมูลจาก Google Sheet โดยตรง
   async function loadData() {
     const currentRequestId = ++latestFetchId;
-    const storageKey = getStorageKey();
+    const ctx = getCurrentContext();
 
-    let localData = localStorage.getItem(storageKey);
+    let localData = localStorage.getItem(ctx.storageKey);
     currentTasks = localData ? JSON.parse(localData) : [];
     renderTasks();
-
-    const monthNum = parseInt(document.getElementById('selMonth').value);
-    const monthStr = thaiMonths[monthNum - 1];
-    const year = document.getElementById('selYear').value;
-    const name = document.getElementById('empName').value.replace(/\s+/g, ' ').trim();
-    const monthYearStr = `${monthStr} ${year}`;
 
     if (typeof google !== 'undefined' && google.script && google.script.run) {
       google.script.run.withSuccessHandler(function(res) {
         if (currentRequestId !== latestFetchId) return;
         if (res && res.status === 'success' && Array.isArray(res.tasks)) {
           currentTasks = res.tasks;
-          localStorage.setItem(storageKey, JSON.stringify(currentTasks));
+          localStorage.setItem(ctx.storageKey, JSON.stringify(currentTasks));
           renderTasks();
         }
       }).withFailureHandler(function(err) {
         console.error("Apps Script DB Error:", err);
-      }).getRecordFromDatabase(monthYearStr, name);
+      }).getRecordFromDatabase(ctx.monthYear, ctx.fullName);
     } 
     else if (WEB_APP_URL && WEB_APP_URL.startsWith("http")) {
       try {
-        const url = `${WEB_APP_URL}?action=getData&monthYear=${encodeURIComponent(monthYearStr)}&fullName=${encodeURIComponent(name)}&t=${Date.now()}`;
-        const response = await fetch(url);
+        const url = `${WEB_APP_URL}?action=getData&monthYear=${encodeURIComponent(ctx.monthYear)}&fullName=${encodeURIComponent(ctx.fullName)}&t=${Date.now()}`;
+        const response = await fetch(url, { redirect: 'follow' });
         const text = await response.text();
         if (currentRequestId !== latestFetchId) return;
-        try {
-          const json = JSON.parse(text);
-          if (json && json.status === 'success' && Array.isArray(json.tasks)) {
-            currentTasks = json.tasks;
-            localStorage.setItem(storageKey, JSON.stringify(currentTasks));
-            renderTasks();
-          }
-        } catch (parseError) { console.error("API response is not JSON:", text); }
+        const json = JSON.parse(text);
+        if (json && json.status === 'success' && Array.isArray(json.tasks)) {
+          currentTasks = json.tasks;
+          localStorage.setItem(ctx.storageKey, JSON.stringify(currentTasks));
+          renderTasks();
+        }
       } catch(e) {
         console.error("Fetch API Error:", e);
       }
     }
   }
 
-  function syncToDatabase() {
-    const monthNum = parseInt(document.getElementById('selMonth').value);
-    const monthStr = thaiMonths[monthNum - 1];
-    const year = document.getElementById('selYear').value;
-    const payload = {
-      monthYear: `${monthStr} ${year}`,
-      fullName: document.getElementById('empName').value.replace(/\s+/g, ' ').trim(),
-      position: document.getElementById('empPosition').value.trim(),
-      empType: document.getElementById('empType').value,
-      tasks: currentTasks
-    };
+  // ส่งคำสั่งแบบ Atomic (add / edit / delete / move) ให้หลังบ้านจัดการแล้วคืนค่าล่าสุดกลับมา
+  async function mutateDatabase(opData) {
+    const ctx = getCurrentContext();
+    const payload = Object.assign({
+      monthYear: ctx.monthYear,
+      fullName: ctx.fullName,
+      position: ctx.position,
+      empType: ctx.empType
+    }, opData);
+
+    const requestId = ++latestFetchId;
 
     if (typeof google !== 'undefined' && google.script && google.script.run) {
-      google.script.run.saveRecordToDatabase(payload);
+      google.script.run.withSuccessHandler(function(res) {
+        if (requestId !== latestFetchId) return;
+        if (res && res.status === 'success' && Array.isArray(res.tasks)) {
+          currentTasks = res.tasks;
+          localStorage.setItem(ctx.storageKey, JSON.stringify(currentTasks));
+          renderTasks();
+        }
+      }).withFailureHandler(function(err) {
+        console.error("Apps Script Mutate Error:", err);
+      }).mutateRecordInDatabase(payload);
     } 
     else if (WEB_APP_URL && WEB_APP_URL.startsWith("http")) {
-      fetch(WEB_APP_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      }).catch(e => console.error("Sync error:", e));
+      try {
+        const response = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const text = await response.text();
+        if (requestId !== latestFetchId) return;
+        const json = JSON.parse(text);
+        if (json && json.status === 'success' && Array.isArray(json.tasks)) {
+          currentTasks = json.tasks;
+          localStorage.setItem(ctx.storageKey, JSON.stringify(currentTasks));
+          renderTasks();
+        }
+      } catch(e) {
+        console.error("Sync POST error:", e);
+      }
     }
   }
 
@@ -316,10 +343,9 @@
     let newTask = { id: Date.now(), category: cat, detail: detail };
     currentTasks.push(newTask);
     saveData();
-    syncToDatabase(); 
-    
     document.getElementById('taskDetail').value = "";
     renderTasks();
+    mutateDatabase({ op: 'add', task: newTask });
   }
 
   function deleteTask(id) {
@@ -329,7 +355,9 @@
     }).then((result) => {
       if (result.isConfirmed) {
         currentTasks = currentTasks.filter(t => t.id !== id);
-        saveData(); syncToDatabase(); renderTasks();
+        saveData();
+        renderTasks();
+        mutateDatabase({ op: 'delete', taskId: id });
       }
     });
   }
@@ -346,7 +374,9 @@
 
     if (newDetail) {
       task.detail = newDetail.trim();
-      saveData(); syncToDatabase(); renderTasks();
+      saveData();
+      renderTasks();
+      mutateDatabase({ op: 'edit', taskId: id, detail: task.detail });
       Swal.fire({ icon: 'success', title: 'อัปเดตแล้ว!', showConfirmButton: false, timer: 1000 });
     }
   }
@@ -367,7 +397,9 @@
        let temp = currentTasks[index];
        currentTasks[index] = currentTasks[targetIndex];
        currentTasks[targetIndex] = temp;
-       saveData(); syncToDatabase(); renderTasks();
+       saveData();
+       renderTasks();
+       mutateDatabase({ op: 'move', taskId: id, direction: direction });
     }
   }
 
