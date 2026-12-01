@@ -28,67 +28,24 @@
       margin: 0 auto;
       border: 3px solid #fff;
     }
-    .header-title { 
-      color: #5c7cfa; 
-      font-weight: 700; 
-      text-shadow: 1px 1px 0px rgba(255,255,255,1); 
-    }
+    .header-title { color: #5c7cfa; font-weight: 700; text-shadow: 1px 1px 0px rgba(255,255,255,1); }
     .form-control, .form-select {
-      border-radius: 12px;
-      border: 1px solid #dbe4ff;
-      padding: 10px 15px;
-      background-color: #f8f9fa;
-      transition: all 0.3s ease;
+      border-radius: 12px; border: 1px solid #dbe4ff; padding: 10px 15px; background-color: #f8f9fa; transition: all 0.3s ease;
     }
     .form-control:focus, .form-select:focus {
-      border-color: #748ffc;
-      box-shadow: 0 0 0 0.25rem rgba(116, 143, 252, 0.25);
-      background-color: #fff;
+      border-color: #748ffc; box-shadow: 0 0 0 0.25rem rgba(116, 143, 252, 0.25); background-color: #fff;
     }
     .task-list { max-height: 500px; overflow-y: auto; padding-right: 5px; }
     .task-item { 
-      border-left: 6px solid #ffb3c6; 
-      background: #fff0f3; 
-      margin-bottom: 12px; 
-      padding: 15px; 
-      border-radius: 12px; 
-      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-      transition: transform 0.2s; 
+      border-left: 6px solid #ffb3c6; background: #fff0f3; margin-bottom: 12px; padding: 15px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); transition: transform 0.2s; 
     }
     .task-item:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.05); }
-    .btn-export { 
-      background: linear-gradient(90deg, #38d9a9, #20c997); 
-      color: white; 
-      border: none; 
-      font-weight: 600; 
-      border-radius: 50px;
-      padding: 10px 25px;
-      box-shadow: 0 4px 15px rgba(32, 201, 151, 0.3);
-    }
+    .btn-export { background: linear-gradient(90deg, #38d9a9, #20c997); color: white; border: none; font-weight: 600; border-radius: 50px; padding: 10px 25px; box-shadow: 0 4px 15px rgba(32, 201, 151, 0.3); }
     .btn-export:hover { background: linear-gradient(90deg, #20c997, #12b886); color: white; transform: scale(1.02); }
-    .btn-primary { 
-      background: linear-gradient(90deg, #748ffc, #5c7cfa); 
-      border: none; 
-      border-radius: 50px;
-      font-weight: 600;
-      padding: 10px 25px;
-      box-shadow: 0 4px 15px rgba(92, 124, 250, 0.3);
-    }
+    .btn-primary { background: linear-gradient(90deg, #748ffc, #5c7cfa); border: none; border-radius: 50px; font-weight: 600; padding: 10px 25px; box-shadow: 0 4px 15px rgba(92, 124, 250, 0.3); }
     .btn-primary:hover { background: linear-gradient(90deg, #5c7cfa, #4c6ef5); transform: scale(1.02); }
-    .section-box {
-      background: #f8f9fa;
-      border-radius: 16px;
-      padding: 25px;
-      border: 1px dashed #bac8ff;
-    }
-    
-    .app-footer {
-      color: #3b5bdb;
-      font-size: 0.95rem;
-      padding-top: 25px;
-      padding-bottom: 15px;
-      font-weight: 500;
-    }
+    .section-box { background: #f8f9fa; border-radius: 16px; padding: 25px; border: 1px dashed #bac8ff; }
+    .app-footer { color: #3b5bdb; font-size: 0.95rem; padding-top: 25px; padding-bottom: 15px; font-weight: 500; }
   </style>
 </head>
 <body>
@@ -148,8 +105,7 @@
     <button class="btn btn-export px-4" onclick="generateWord()">📥 โหลดไฟล์ Word</button>
   </div>
   
-  <div id="taskListContainer" class="task-list mt-3">
-  </div>
+  <div id="taskListContainer" class="task-list mt-3"></div>
 </div>
 
 <div class="container text-center app-footer mt-3">
@@ -160,8 +116,8 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
   // ==========================================
-  // [สำคัญ!] ให้นำ URL ที่ได้จากการ Deploy ครั้งล่าสุดมาวางที่นี่
-  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwua4fdPdNfL64OLHE1j3CWWA3R0slbN6c-MNHnNvlMhiAhUpN8aMOXOqieOurpUoT7/exec"; 
+  // [สำคัญ!] ตรวจสอบให้ตรงกับ URL ที่ Deploy ล่าสุด
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwqC_qefP5bLWycmMpoBXwKQKyBp5OUmEG6GR3TJi5TqlQx4HcVJ2EyHKzy5Tff_CPU/exec"; 
   // ==========================================
 
   const thaiMonths = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
@@ -172,7 +128,7 @@
     "4. งานอื่น ๆ ที่ได้รับมอบหมาย"
   ];
   let currentTasks = [];
-  let isFetching = false;
+  let latestFetchId = 0; // ป้องกันข้อมูลเดือนเก่าโหลดช้าแล้วมาทับเดือนใหม่
   
   window.onload = function() {
     initSelects();
@@ -195,9 +151,7 @@
     selMonth.value = d.getMonth() + 1; 
 
     const selYear = document.getElementById('selYear');
-    for(let i = 2569; i <= 2579; i++) {
-      selYear.options.add(new Option(i, i));
-    }
+    for(let i = 2569; i <= 2579; i++) { selYear.options.add(new Option(i, i)); }
     let currentBE = d.getFullYear() + 543;
     if(currentBE < 2569) currentBE = 2569;
     if(currentBE > 2579) currentBE = 2579;
@@ -239,30 +193,19 @@
     let savedCats = JSON.parse(localStorage.getItem('customCategories')) || [];
 
     if(val === "NEW") {
-      newCatDiv.classList.remove('d-none');
-      document.getElementById('newCategoryInput').focus();
-      btnDelCat.classList.add('d-none');
+      newCatDiv.classList.remove('d-none'); document.getElementById('newCategoryInput').focus(); btnDelCat.classList.add('d-none');
     } else {
       newCatDiv.classList.add('d-none');
-      if (savedCats.includes(val)) {
-        btnDelCat.classList.remove('d-none');
-      } else {
-        btnDelCat.classList.add('d-none');
-      }
+      if (savedCats.includes(val)) btnDelCat.classList.remove('d-none');
+      else btnDelCat.classList.add('d-none');
     }
   }
 
   function deleteCustomCategory() {
     const val = document.getElementById('taskCategory').value;
     Swal.fire({
-      title: 'ลบหมวดหมู่นี้?',
-      text: `คุณต้องการลบหมวดหมู่ "${val}" ใช่หรือไม่?`,
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#ff8787',
-      cancelButtonColor: '#adb5bd',
-      confirmButtonText: 'ลบเลย!',
-      cancelButtonText: 'ยกเลิก'
+      title: 'ลบหมวดหมู่นี้?', text: `คุณต้องการลบหมวดหมู่ "${val}" ใช่หรือไม่?`, icon: 'warning',
+      showCancelButton: true, confirmButtonColor: '#ff8787', cancelButtonColor: '#adb5bd', confirmButtonText: 'ลบเลย!', cancelButtonText: 'ยกเลิก'
     }).then((result) => {
       if (result.isConfirmed) {
         let savedCats = JSON.parse(localStorage.getItem('customCategories')) || [];
@@ -274,81 +217,62 @@
     });
   }
 
-  // 💡 โหลดข้อมูล 100% สลับราง (ป้องกันหน้าจอว่างเปล่า)
+  // โหลดข้อมูลแยกตามเดือนอย่างเด็ดขาด (แก้ปัญหาเดือนเก่าค้างทับเดือนใหม่)
   async function loadData() {
-    // โชว์ข้อมูลจากเครื่องตัวเองให้ผู้ใช้งานเห็นทันที
-    let localData = localStorage.getItem(getStorageKey());
+    const currentRequestId = ++latestFetchId;
+    const storageKey = getStorageKey();
+
+    // แสดงข้อมูลในเครื่องของเดือนที่เลือกก่อนทันที (ถ้าไม่มีจะเป็นหน้าว่าง)
+    let localData = localStorage.getItem(storageKey);
     currentTasks = localData ? JSON.parse(localData) : [];
     renderTasks();
-
-    if (isFetching) return;
-    isFetching = true;
 
     const monthNum = parseInt(document.getElementById('selMonth').value);
     const monthStr = thaiMonths[monthNum - 1];
     const year = document.getElementById('selYear').value;
-    const name = document.getElementById('empName').value;
-    const monthYearStr = monthStr + ' ' + year;
+    const name = document.getElementById('empName').value.trim();
+    const monthYearStr = `${monthStr} ${year}`;
 
-    // ระบบทำงานสลับราง 1: Apps Script
     if (typeof google !== 'undefined' && google.script && google.script.run) {
       google.script.run.withSuccessHandler(function(res) {
-        if (res && res.status === 'success') {
-          handleServerData(res.tasks);
+        if (currentRequestId !== latestFetchId) return; // ข้ามถ้าผู้ใช้เปลี่ยนเดือนไปแล้ว
+        if (res && res.status === 'success' && Array.isArray(res.tasks)) {
+          currentTasks = res.tasks;
+          localStorage.setItem(storageKey, JSON.stringify(currentTasks));
+          renderTasks();
         }
-        isFetching = false;
       }).withFailureHandler(function(err) {
         console.error("Apps Script DB Error:", err);
-        isFetching = false;
       }).getRecordFromDatabase(monthYearStr, name);
     } 
-    // ระบบทำงานสลับราง 2: GitHub Pages
     else if (WEB_APP_URL && WEB_APP_URL.startsWith("http")) {
       try {
         const url = `${WEB_APP_URL}?action=getData&monthYear=${encodeURIComponent(monthYearStr)}&fullName=${encodeURIComponent(name)}&t=${Date.now()}`;
         const response = await fetch(url);
         const text = await response.text();
+        if (currentRequestId !== latestFetchId) return; // ข้ามถ้าผู้ใช้เปลี่ยนเดือนไปแล้ว
         try {
           const json = JSON.parse(text);
-          if (json && json.status === 'success') {
-            handleServerData(json.tasks);
+          if (json && json.status === 'success' && Array.isArray(json.tasks)) {
+            currentTasks = json.tasks;
+            localStorage.setItem(storageKey, JSON.stringify(currentTasks));
+            renderTasks();
           }
-        } catch (parseError) {
-          console.error("API response is not JSON:", text);
-        }
+        } catch (parseError) { console.error("API response is not JSON:", text); }
       } catch(e) {
         console.error("Fetch API Error:", e);
-      } finally {
-        isFetching = false;
       }
-    } else {
-      isFetching = false;
     }
   }
 
-  // ฟังก์ชันจัดระเบียบข้อมูลเมื่อเชื่อมต่อสำเร็จ
-  function handleServerData(serverTasks) {
-    if ((!serverTasks || serverTasks.length === 0) && currentTasks.length > 0) {
-      // ถ้าบนฐานข้อมูลว่างเปล่า แต่ในเครื่องมีข้อมูล (ดันข้อมูลขึ้นไปบันทึก)
-      syncToDatabase();
-    } 
-    else if (serverTasks && serverTasks.length > 0) {
-      // ถ้าบนฐานข้อมูลมีข้อมูลครบถ้วน ให้นำมาโชว์ (ยึดฐานข้อมูลเป็นหลัก)
-      currentTasks = serverTasks;
-      saveData();
-      renderTasks();
-    }
-  }
-
-  // 💡 ส่งข้อมูลแบบทะลวง CORS Block (POST Text)
   function syncToDatabase() {
     const monthNum = parseInt(document.getElementById('selMonth').value);
     const monthStr = thaiMonths[monthNum - 1];
     const year = document.getElementById('selYear').value;
     const payload = {
       monthYear: `${monthStr} ${year}`,
-      fullName: document.getElementById('empName').value,
-      position: document.getElementById('empPosition').value,
+      fullName: document.getElementById('empName').value.trim(),
+      position: document.getElementById('empPosition').value.trim(),
       empType: document.getElementById('empType').value,
       tasks: currentTasks
     };
@@ -357,7 +281,6 @@
       google.script.run.saveRecordToDatabase(payload);
     } 
     else if (WEB_APP_URL && WEB_APP_URL.startsWith("http")) {
-      // ยิง POST ผ่าน text/plain ทะลวงกำแพงเบราว์เซอร์ได้ 100%
       fetch(WEB_APP_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -375,7 +298,6 @@
       let savedCats = JSON.parse(localStorage.getItem('customCategories')) || [];
       let totalCats = defaultCategories.length + savedCats.length;
       let nextNum = totalCats + 1;
-      
       cat = `${nextNum}. ${rawCatName}`;
       
       if(!savedCats.includes(cat) && !defaultCategories.includes(cat)) {
@@ -403,20 +325,12 @@
 
   function deleteTask(id) {
     Swal.fire({
-      title: 'ลบรายการนี้?',
-      text: "คุณแน่ใจไหมว่าต้องการลบรายการนี้?",
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#ff8787',
-      cancelButtonColor: '#adb5bd',
-      confirmButtonText: 'ลบเลย!',
-      cancelButtonText: 'ยกเลิก'
+      title: 'ลบรายการนี้?', text: "คุณแน่ใจไหมว่าต้องการลบรายการนี้?", icon: 'warning',
+      showCancelButton: true, confirmButtonColor: '#ff8787', cancelButtonColor: '#adb5bd', confirmButtonText: 'ลบเลย!', cancelButtonText: 'ยกเลิก'
     }).then((result) => {
       if (result.isConfirmed) {
         currentTasks = currentTasks.filter(t => t.id !== id);
-        saveData();
-        syncToDatabase(); 
-        renderTasks();
+        saveData(); syncToDatabase(); renderTasks();
       }
     });
   }
@@ -426,25 +340,14 @@
     if(!task) return;
 
     const { value: newDetail } = await Swal.fire({
-      title: '✏️ แก้ไขผลงาน',
-      input: 'textarea',
-      inputValue: task.detail,
-      inputPlaceholder: 'ระบุรายละเอียดงานที่ทำ...',
-      showCancelButton: true,
-      confirmButtonColor: '#748ffc',
-      cancelButtonColor: '#adb5bd',
-      confirmButtonText: 'บันทึก',
-      cancelButtonText: 'ยกเลิก',
-      inputValidator: (value) => {
-        if (!value.trim()) return 'กรุณาระบุรายละเอียดงาน!'
-      }
+      title: '✏️ แก้ไขผลงาน', input: 'textarea', inputValue: task.detail, inputPlaceholder: 'ระบุรายละเอียดงานที่ทำ...',
+      showCancelButton: true, confirmButtonColor: '#748ffc', cancelButtonColor: '#adb5bd', confirmButtonText: 'บันทึก', cancelButtonText: 'ยกเลิก',
+      inputValidator: (value) => { if (!value.trim()) return 'กรุณาระบุรายละเอียดงาน!' }
     });
 
     if (newDetail) {
       task.detail = newDetail.trim();
-      saveData();
-      syncToDatabase(); 
-      renderTasks();
+      saveData(); syncToDatabase(); renderTasks();
       Swal.fire({ icon: 'success', title: 'อัปเดตแล้ว!', showConfirmButton: false, timer: 1000 });
     }
   }
@@ -452,27 +355,20 @@
   function moveTask(id, direction) {
     const index = currentTasks.findIndex(t => t.id === id);
     if (index < 0) return;
-    
     const cat = currentTasks[index].category;
     let targetIndex = -1;
     
     if (direction === 'up') {
-       for(let i = index - 1; i >= 0; i--) {
-          if(currentTasks[i].category === cat) { targetIndex = i; break; }
-       }
+       for(let i = index - 1; i >= 0; i--) { if(currentTasks[i].category === cat) { targetIndex = i; break; } }
     } else {
-       for(let i = index + 1; i < currentTasks.length; i++) {
-          if(currentTasks[i].category === cat) { targetIndex = i; break; }
-       }
+       for(let i = index + 1; i < currentTasks.length; i++) { if(currentTasks[i].category === cat) { targetIndex = i; break; } }
     }
     
     if (targetIndex !== -1) {
        let temp = currentTasks[index];
        currentTasks[index] = currentTasks[targetIndex];
        currentTasks[targetIndex] = temp;
-       saveData();
-       syncToDatabase(); 
-       renderTasks();
+       saveData(); syncToDatabase(); renderTasks();
     }
   }
 
@@ -514,22 +410,12 @@
     }
   }
 
-  function toThaiNum(numStr) {
-    const thaiNums = ['๐','๑','๒','๓','๔','๕','๖','๗','๘','๙'];
-    return numStr.toString().replace(/\d/g, d => thaiNums[d]);
-  }
+  function toThaiNum(numStr) { return numStr.toString().replace(/\d/g, d => ['๐','๑','๒','๓','๔','๕','๖','๗','๘','๙'][d]); }
 
   function generateWord() {
     const docx = window.docx;
-
     function createRun(text, isBold = false, isUnderline = false) {
-      let options = {
-        text: text,
-        font: "TH SarabunIT๙",
-        size: 32, // 16 pt
-        bold: isBold,
-        noProof: true 
-      };
+      let options = { text: text, font: "TH SarabunIT๙", size: 32, bold: isBold, noProof: true };
       if (isUnderline) { options.underline = {}; }
       return new docx.TextRun(options);
     }
@@ -540,11 +426,7 @@
     const name = document.getElementById('empName').value;
     const position = document.getElementById('empPosition').value;
     const type = document.getElementById('empType').value;
-
-    let fiscalYearBE = yearBE;
-    if (monthNum >= 10) {
-      fiscalYearBE = yearBE + 1;
-    }
+    let fiscalYearBE = monthNum >= 10 ? yearBE + 1 : yearBE;
 
     const isKharachakan = type === "ข้าราชการ";
     const box1 = isKharachakan ? "☑ ข้าราชการ" : "☐ ข้าราชการ";
@@ -552,13 +434,7 @@
 
     const bNone = { style: docx.BorderStyle.NONE, size: 0, color: "auto" };
     const bSingle = { style: docx.BorderStyle.SINGLE, size: 1, color: "000000" };
-    
-    const tableBorders = {
-        top: bSingle, bottom: bSingle, left: bSingle, right: bSingle,
-        insideVertical: bSingle,
-        insideHorizontal: bNone 
-    };
-
+    const tableBorders = { top: bSingle, bottom: bSingle, left: bSingle, right: bSingle, insideVertical: bSingle, insideHorizontal: bNone };
     const headerCellBorders = { bottom: bSingle };
     const footerCellBorders = { top: bSingle, bottom: bSingle };
 
@@ -581,19 +457,16 @@
 
     for (const [cat, tasks] of Object.entries(grouped)) {
       if(tasks.length === 0) continue; 
-
       let taskRuns = [];
       tasks.forEach((t) => {
         let textParts = t.detail.split(/\r?\n/);
         textParts.forEach((part) => {
            let cleanPart = part.replace(/^[-•–\s]+/, '').trim();
            if(cleanPart) {
-             let thaiPart = toThaiNum("-" + "\u00A0" + cleanPart);
-             taskRuns.push(new docx.Paragraph({ children: [createRun(thaiPart, false)] }));
+             taskRuns.push(new docx.Paragraph({ children: [createRun(toThaiNum("-" + "\u00A0" + cleanPart), false)] }));
            }
         });
       });
-
       tableRows.push(new docx.TableRow({
         children: [
           new docx.TableCell({ children: [new docx.Paragraph({ children: [createRun(toThaiNum(cat), true)] })] }),
@@ -602,85 +475,35 @@
       }));
     }
 
-    tableRows.push(new docx.TableRow({
-      children: [
-        new docx.TableCell({ borders: footerCellBorders, children: [new docx.Paragraph({ children: [createRun("ปัญหา/อุปสรรคที่เกิดขึ้นในงานที่ปฏิบัติจริงในช่วงเดือนนี้", true)] })] }),
-        new docx.TableCell({ borders: footerCellBorders, children: [new docx.Paragraph({ children: [createRun("-", false)] })] })
-      ]
-    }));
-    tableRows.push(new docx.TableRow({
-      children: [
-        new docx.TableCell({ borders: footerCellBorders, children: [new docx.Paragraph({ children: [createRun("ข้อคิดเห็น/ข้อเสนอแนะจาก หัวหน้ากลุ่มงาน หรือหัวหน้างาน ที่ช่วยแก้ปัญหา/ทำให้งานดำเนินการต่อได้", true)] })] }),
-        new docx.TableCell({ borders: footerCellBorders, children: [new docx.Paragraph({ children: [createRun("-", false)] })] })
-      ]
-    }));
+    tableRows.push(new docx.TableRow({ children: [ new docx.TableCell({ borders: footerCellBorders, children: [new docx.Paragraph({ children: [createRun("ปัญหา/อุปสรรคที่เกิดขึ้นในงานที่ปฏิบัติจริงในช่วงเดือนนี้", true)] })] }), new docx.TableCell({ borders: footerCellBorders, children: [new docx.Paragraph({ children: [createRun("-", false)] })] }) ] }));
+    tableRows.push(new docx.TableRow({ children: [ new docx.TableCell({ borders: footerCellBorders, children: [new docx.Paragraph({ children: [createRun("ข้อคิดเห็น/ข้อเสนอแนะจาก หัวหน้ากลุ่มงาน หรือหัวหน้างาน ที่ช่วยแก้ปัญหา/ทำให้งานดำเนินการต่อได้", true)] })] }), new docx.TableCell({ borders: footerCellBorders, children: [new docx.Paragraph({ children: [createRun("-", false)] })] }) ] }));
 
     const doc = new docx.Document({
       sections: [{
-        properties: {
-          page: {
-            margin: {
-              top: 1440,
-              bottom: 1440,
-              left: 850,
-              right: 850,
-            }
-          }
-        },
+        properties: { page: { margin: { top: 1440, bottom: 1440, left: 850, right: 850 } } },
         children: [
           new docx.Paragraph({ alignment: docx.AlignmentType.CENTER, children: [createRun(`แบบรายงานผลการปฏิบัติงานประจำเดือน ${monthStr} ${toThaiNum(yearBE)}`, true)] }),
           new docx.Paragraph({ alignment: docx.AlignmentType.CENTER, children: [createRun(`ของบุคลากร กลุ่มสื่อสารองค์กร สลก. ประจำปีงบประมาณ พ.ศ. ${toThaiNum(fiscalYearBE)}`, true)] }),
           new docx.Paragraph({ alignment: docx.AlignmentType.CENTER, children: [createRun(`ชื่อ ${name} ตำแหน่ง ${position}`, true)] }),
-          
           new docx.Paragraph({ alignment: docx.AlignmentType.CENTER, spacing: { before: 200, after: 200 }, children: [createRun(`${box1}       ${box2}`, false)] }),
-
-          new docx.Table({
-            width: { size: 100, type: docx.WidthType.PERCENTAGE },
-            columnWidths: [4500, 6500],
-            borders: tableBorders,
-            rows: tableRows
-          }),
-
+          new docx.Table({ width: { size: 100, type: docx.WidthType.PERCENTAGE }, columnWidths: [4500, 6500], borders: tableBorders, rows: tableRows }),
           new docx.Paragraph({ spacing: { before: 400 }, children: [createRun("สรุปวันปฏิบัติงาน และวันลา", true, true), createRun(" (ในรอบเดือนนี้)", false)] }),
           new docx.Paragraph({ children: [createRun("ไปราชการนอกสถานที่/อบรม ........ วัน   ลาป่วย ........ วัน   ลาพักผ่อน  จำนวน ........ วัน", false)] }),
-          
-          new docx.Paragraph({ text: "" }),
-          new docx.Paragraph({ text: "" }),
-
+          new docx.Paragraph({ text: "" }), new docx.Paragraph({ text: "" }),
           new docx.Table({
             width: { size: 100, type: docx.WidthType.PERCENTAGE },
             borders: { top: bNone, bottom: bNone, left: bNone, right: bNone, insideHorizontal: bNone, insideVertical: bNone },
             rows: [
-              new docx.TableRow({
-                children: [
-                  new docx.TableCell({ width: { size: 55, type: docx.WidthType.PERCENTAGE }, children: [] }), 
-                  new docx.TableCell({ width: { size: 15, type: docx.WidthType.PERCENTAGE }, children: [new docx.Paragraph({ spacing: { after: 120 }, children: [createRun("ลงชื่อ", true)] })] }),
-                  new docx.TableCell({ width: { size: 30, type: docx.WidthType.PERCENTAGE }, children: [new docx.Paragraph({ spacing: { after: 120 }, children: [createRun("ผู้รายงานผล", true)] })] })
-                ]
-              }),
-              new docx.TableRow({
-                children: [
-                  new docx.TableCell({ width: { size: 55, type: docx.WidthType.PERCENTAGE }, children: [] }), 
-                  new docx.TableCell({ width: { size: 15, type: docx.WidthType.PERCENTAGE }, children: [new docx.Paragraph({ spacing: { after: 120 }, children: [createRun("ลงชื่อ", true)] })] }),
-                  new docx.TableCell({ width: { size: 30, type: docx.WidthType.PERCENTAGE }, children: [new docx.Paragraph({ spacing: { after: 120 }, children: [createRun("ผู้ตรวจสอบ", true)] })] })
-                ]
-              }),
-              new docx.TableRow({
-                children: [
-                  new docx.TableCell({ width: { size: 55, type: docx.WidthType.PERCENTAGE }, children: [] }),
-                  new docx.TableCell({ width: { size: 15, type: docx.WidthType.PERCENTAGE }, children: [new docx.Paragraph({ spacing: { after: 0 }, children: [createRun("ลงชื่อ", true)] })] }),
-                  new docx.TableCell({ width: { size: 30, type: docx.WidthType.PERCENTAGE }, children: [new docx.Paragraph({ spacing: { after: 0 }, children: [createRun("หัวหน้ากลุ่มสื่อสารองค์กร", true)] })] })
-                ]
-              })
+              new docx.TableRow({ children: [ new docx.TableCell({ width: { size: 55, type: docx.WidthType.PERCENTAGE }, children: [] }), new docx.TableCell({ width: { size: 15, type: docx.WidthType.PERCENTAGE }, children: [new docx.Paragraph({ spacing: { after: 120 }, children: [createRun("ลงชื่อ", true)] })] }), new docx.TableCell({ width: { size: 30, type: docx.WidthType.PERCENTAGE }, children: [new docx.Paragraph({ spacing: { after: 120 }, children: [createRun("ผู้รายงานผล", true)] })] }) ] }),
+              new docx.TableRow({ children: [ new docx.TableCell({ width: { size: 55, type: docx.WidthType.PERCENTAGE }, children: [] }), new docx.TableCell({ width: { size: 15, type: docx.WidthType.PERCENTAGE }, children: [new docx.Paragraph({ spacing: { after: 120 }, children: [createRun("ลงชื่อ", true)] })] }), new docx.TableCell({ width: { size: 30, type: docx.WidthType.PERCENTAGE }, children: [new docx.Paragraph({ spacing: { after: 120 }, children: [createRun("ผู้ตรวจสอบ", true)] })] }) ] }),
+              new docx.TableRow({ children: [ new docx.TableCell({ width: { size: 55, type: docx.WidthType.PERCENTAGE }, children: [] }), new docx.TableCell({ width: { size: 15, type: docx.WidthType.PERCENTAGE }, children: [new docx.Paragraph({ spacing: { after: 0 }, children: [createRun("ลงชื่อ", true)] })] }), new docx.TableCell({ width: { size: 30, type: docx.WidthType.PERCENTAGE }, children: [new docx.Paragraph({ spacing: { after: 0 }, children: [createRun("หัวหน้ากลุ่มสื่อสารองค์กร", true)] })] }) ] })
             ]
           })
         ]
       }]
     });
 
-    docx.Packer.toBlob(doc).then(blob => {
-      saveAs(blob, `รายงานผลการปฏิบัติงาน_${name}_${monthStr}.docx`);
-    });
+    docx.Packer.toBlob(doc).then(blob => { saveAs(blob, `รายงานผลการปฏิบัติงาน_${name}_${monthStr}.docx`); });
   }
 </script>
 
